@@ -6,7 +6,8 @@ const productoSchema = new mongoose.Schema(
         descripcion: {type: String, required: true},
         precio: {type: Number, required: true},
         stock: {type: Number, required: true,min:[0,'El stock no puede ser negativo']},
-        categoria: {type: String, required: false,enum:['medicina','cosmetico','suplemento','otro']},
+        // 
+        categoria:{ type: mongoose.Schema.Types.ObjectId, ref: 'categorias', required: true },
         disponible: {type: Boolean, required: true, default: true}
     },
     { timestamps: true }
