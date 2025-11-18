@@ -1,0 +1,26 @@
+import express from "express";
+import "dotenv/config";
+import RoutesProductos from "./routes/productos.js";
+import RoutesUsuarios from "./routes/usuarios.js";
+import DbClient from "./config/dbClient.js";
+const app = express();
+
+app.use(express.json());
+
+app.use('/productos',RoutesProductos)
+app.use('/users',RoutesUsuarios)
+
+try {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Servidor corriendo en el puerto ${PORT}`);
+    });
+} catch (error) {
+    console.log(error)
+}
+
+process.on('SIGINT', () => {
+    DbClient.desconectarBD();
+    console.log("Cerrando la aplicacion");
+    process.exit(0);
+}   );
