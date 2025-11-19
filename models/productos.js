@@ -5,8 +5,8 @@ class ProductosModelo{
     async create( data ){
         return await Producto.create( data );
     }
-    async getAll(){
-        return await Producto.find({});
+    async getAll(filtro = {}, options = {}) {
+        return await Producto.find(filtro).session(options.session || null); // Usar la sesión si se proporciona
     }
 
     async getById( id ){
@@ -16,8 +16,12 @@ class ProductosModelo{
         return await Producto.findOne( filtro );
     }
 
-    async Update( id,data ){
-        return await Producto.findOneAndUpdate({_id:new mongoose.Types.ObjectId(id)}, data , { new:true });
+    async Update(id, data, options = {}) {
+        return await Producto.findOneAndUpdate(
+            { _id: new mongoose.Types.ObjectId(id) },
+            data,
+            { new: true, session: options.session || null }
+        );
     }
 
     async Delete( id ){

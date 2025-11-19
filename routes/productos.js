@@ -2,7 +2,7 @@ import express from "express";
 const route = express.Router();
 
 import productosController from "../controllers/productos.js";
-import { verifyToken } from "../helpers/auth.js";
+import { verifyToken } from "../middlewares/auth.js";
 
 route.get("/", productosController.getAll);
 route.get('/:id', productosController.getById);
